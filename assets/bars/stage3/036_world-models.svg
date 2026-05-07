@@ -1,9 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="430" height="28" viewBox="0 0 430 28" role="img" aria-label="World Models benchmark bar">
-  <rect x="0.5" y="0.5" width="429" height="27" rx="7" fill="#F7F3EA" stroke="#D9E2E7"/>
-  <text x="10" y="18" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#4B5D67">#036</text>
-  <rect x="64" y="7" width="180" height="14" rx="7" fill="#EFE8DC"/>
-  <rect x="64" y="7" width="148.96" height="14" rx="7" fill="#D9C9AC"/>
-  <rect x="64" y="10" width="121.99" height="8" rx="4" fill="#5B8E7D"/>
-  <line x1="206.67" y1="5.2" x2="206.67" y2="22.8" stroke="#C86B5C" stroke-width="2.2" stroke-linecap="round"/>
-  <text x="420" y="18" text-anchor="end" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.6" font-weight="650" fill="#263238">S3 0.678  |  S2 0.828  |  SR 79.3%</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="18" viewBox="0 0 260 18" role="img" aria-label="World Models Stage 2 composite score 0.828">
+  <rect x="6" y="4" width="248" height="10" rx="5" fill="#EFE8DC"/>
+  <rect x="6" y="4" width="205.24" height="10" rx="5" fill="#C8A45D"/>
+  <rect x="6" y="4" width="248" height="10" rx="5" fill="none" stroke="#D9E2E7" stroke-width="0.8"/>
 </svg>

@@ -828,23 +828,14 @@ def write_leaderboard_bar(row: pd.Series, s2_composite: float) -> str:
     rank = int(row["rank"])
     algorithm = str(row["algorithm"])
     filename = f"{rank:03d}_{slugify(algorithm)}.svg"
-    width, height = 430, 28
-    x0, bar_w = 64, 180
-    s3 = float(row["composite"])
-    sr = float(row["success_rate"])
+    width, height = 260, 18
+    x0, bar_w = 6, width - 12
     s2 = float(s2_composite)
     s2_w = max(0.0, min(1.0, s2)) * bar_w
-    s3_w = max(0.0, min(1.0, s3)) * bar_w
-    sr_x = x0 + max(0.0, min(1.0, sr)) * bar_w
-    value = f"S3 {s3:.3f}  |  S2 {s2:.3f}  |  SR {sr * 100:.1f}%"
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{svg_escape(algorithm)} benchmark bar">
-  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="7" fill="{PALETTE['sand']}" stroke="{PALETTE['line']}"/>
-  <text x="10" y="18" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="{PALETTE['slate']}">#{rank:03d}</text>
-  <rect x="{x0}" y="7" width="{bar_w}" height="14" rx="7" fill="#EFE8DC"/>
-  <rect x="{x0}" y="7" width="{s2_w:.2f}" height="14" rx="7" fill="#D9C9AC"/>
-  <rect x="{x0}" y="10" width="{s3_w:.2f}" height="8" rx="4" fill="{PALETTE['teal']}"/>
-  <line x1="{sr_x:.2f}" y1="5.2" x2="{sr_x:.2f}" y2="22.8" stroke="{PALETTE['coral']}" stroke-width="2.2" stroke-linecap="round"/>
-  <text x="{width - 10}" y="18" text-anchor="end" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="9.6" font-weight="650" fill="{PALETTE['ink']}">{svg_escape(value)}</text>
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{svg_escape(algorithm)} Stage 2 composite score {s2:.3f}">
+  <rect x="{x0}" y="4" width="{bar_w}" height="10" rx="5" fill="#EFE8DC"/>
+  <rect x="{x0}" y="4" width="{s2_w:.2f}" height="10" rx="5" fill="{PALETTE['gold']}"/>
+  <rect x="{x0}" y="4" width="{bar_w}" height="10" rx="5" fill="none" stroke="{PALETTE['line']}" stroke-width="0.8"/>
 </svg>
 """
     out = BAR_ASSETS / filename
@@ -869,27 +860,31 @@ def leaderboard_row(
     anchor = f"stage3-{rank:03d}-{slugify(alg)}"
     bar_src = f"{prefix}assets/bars/stage3/{bar_file}"
     lead = f'<a id="{anchor}"></a> ' if include_anchor else ""
-    badges = [
-        badge("S3C", f"{float(row['composite']):.3f}", "5B8E7D", benchmark_target),
-        badge("SR", f"{float(row['success_rate']) * 100:.1f}%", "C86B5C", benchmark_target),
-        badge("S2C", f"{float(s2_row['composite']):.3f}", "C8A45D", benchmark_target),
-        badge("SPC", f"{float(row['mean_spc']):.3f}", "7C6A9C", benchmark_target),
-    ]
+    link_badges = []
     paper = links.get("paper") or links.get("arxiv")
     if paper:
         if "arxiv" in paper.lower():
-            badges.append(badge("arXiv", paper.rstrip("/").split("/")[-1], "b31b1b", paper))
+            link_badges.append(badge("arXiv", paper.rstrip("/").split("/")[-1], "b31b1b", paper))
         else:
-            badges.append(badge("Paper", "DOI", "4B5D67", paper))
+            link_badges.append(badge("Paper", "DOI", "4B5D67", paper))
     if links.get("code"):
-        badges.append(badge("Code", "GitHub", "181717", links["code"], "github"))
-    badges.append(badge("Datasets", "3 sets", "5B8E7D", dataset_target))
-    badges.append(badge("Benchmark", "CSV", "7C6A9C", benchmark_target))
-    return (
-        f'- {lead}**#{rank:03d} {md_escape(alg)}** '
-        f'<img src="{bar_src}" width="430" alt="{md_escape(alg)} Stage 3 benchmark bar"> '
-        + " ".join(badges)
-    )
+        link_badges.append(badge("Code", "GitHub", "181717", links["code"], "github"))
+    link_badges.append(badge("Data", "sets", "5B8E7D", dataset_target))
+    link_badges.append(badge("CSV", "rank", "7C6A9C", benchmark_target))
+
+    cells = [
+        f"{lead}{rank:03d}",
+        f"**{md_escape(alg)}**",
+        f'<img src="{bar_src}" width="260" alt="{md_escape(alg)} Stage 2 composite bar">',
+        f"{float(s2_row['composite']):.3f}",
+        f"{float(s2_row['success_rate']) * 100:.1f}%",
+        f"{float(s2_row['mean_spc']):.3f}",
+        f"{float(row['composite']):.3f}",
+        f"{float(row['success_rate']) * 100:.1f}%",
+        f"{float(row['mean_spc']):.3f}",
+        " ".join(link_badges),
+    ]
+    return "| " + " | ".join(cells) + " |"
 
 
 def write_benchmark_leaderboard(stage2: pd.DataFrame, stage3: pd.DataFrame, methods: pd.DataFrame, corpus: pd.DataFrame) -> tuple[str, str]:
@@ -935,21 +930,26 @@ def write_benchmark_leaderboard(stage2: pd.DataFrame, stage3: pd.DataFrame, meth
             )
         )
 
+    table_header = (
+        "| Rank | Algorithm | S2 composite bar | S2C | S2 SR | S2 SPC | S3C | S3 SR | S3 SPC | Links |\n"
+        "|---:|---|---:|---:|---:|---:|---:|---:|---:|---|\n"
+    )
+
     leaderboard_md = """# Stage 3 Rich Benchmark Leaderboard
 
 Borderless GitHub-native leaderboard for the 165-algorithm Stage 3 benchmark.
 
-**Encoding.** The pale background bar shows Stage 2 composite score, the solid green bar shows Stage 3 composite score, and the coral marker shows Stage 3 success rate. Each row links to the relevant paper/code resource when the survey corpus or curated resource index provides a reliable match; otherwise the row reports benchmark values only.
+**Encoding.** The progress bar encodes Stage 2 composite score only, while exact metrics are kept in aligned numeric columns. `S2C`, `S2 SR`, and `S2 SPC` report Stage 2 results; `S3C`, `S3 SR`, and `S3 SPC` report Stage 3 results. Each row links to the relevant paper/code resource when the survey corpus or curated resource index provides a reliable match; otherwise the row reports benchmark values only.
 
 **Scale.** Stage 3 covers 44,550 real-world-derived tasks from TartanDrive, RELLIS-3D, and GO Stanford costmaps. Full machine-readable values are available in [`data/stage3_algorithm_ranking.csv`](../data/stage3_algorithm_ranking.csv).
 
-**How to read a row.** A strong off-road planner should preserve both path quality and computational efficiency when moving from synthetic stress tests to real-world costmaps. Large gaps between the pale and solid bars indicate fidelity-transfer loss; high success with weak composite score usually means routes are found but are inefficient or slow.
+**How to read a row.** A strong off-road planner should preserve both path quality and computational efficiency when moving from synthetic stress tests to real-world costmaps. Compare `S2C` and `S3C` to diagnose fidelity-transfer loss; high `S3 SR` with weak `S3C` usually means routes are found but are inefficient or slow.
 
 ## Full Ranking
 
-""" + "\n".join(docs_rows) + "\n"
+""" + table_header + "\n".join(docs_rows) + "\n"
     (DOCS / "benchmark_leaderboard.md").write_text(leaderboard_md, encoding="utf-8")
-    return "\n".join(readme_rows), "\n".join(docs_rows[:20])
+    return table_header + "\n".join(readme_rows), "\n".join(docs_rows[:20])
 
 
 def find_paper(corpus: pd.DataFrame, query: str) -> pd.Series | None:
@@ -1141,7 +1141,7 @@ The benchmark evaluates **165 algorithms** across **178,200 Stage 2 tasks** and 
 
 ### Stage 3 Leaderboard Preview
 
-Each row couples a compact benchmark bar with paper/code/dataset links where reliable links are available. The pale bar is Stage 2 composite score, the solid green bar is Stage 3 composite score, and the coral marker is Stage 3 success rate. The full 165-algorithm version is in [docs/benchmark_leaderboard.md](docs/benchmark_leaderboard.md).
+Each row couples a compact Stage 2 composite bar with aligned Stage 2/Stage 3 metrics and paper/code/dataset links where reliable links are available. The full 165-algorithm version is in [docs/benchmark_leaderboard.md](docs/benchmark_leaderboard.md).
 
 {leaderboard_preview}
 
