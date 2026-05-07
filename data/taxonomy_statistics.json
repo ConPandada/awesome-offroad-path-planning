@@ -1,0 +1,119 @@
+{
+  "total_papers": 580,
+  "year_range": "2005-2025",
+  "taxonomy_version": "4-axis orthogonal framework (DeepSeek API)",
+  "classification_method": "DeepSeek API batch classification",
+  "axis1_pipeline": {
+    "counts": {
+      "1.2": 412,
+      "1.1": 100,
+      "1.3": 68
+    },
+    "labels": {
+      "1.1": "Perception & Terrain Modeling",
+      "1.2": "Path/Motion Planning",
+      "1.3": "Execution & Control"
+    },
+    "percentages": {
+      "1.2": "71.0%",
+      "1.1": "17.2%",
+      "1.3": "11.7%"
+    }
+  },
+  "axis2_paradigm": {
+    "counts": {
+      "2.1": 307,
+      "2.2": 137,
+      "2.3": 136
+    },
+    "labels": {
+      "2.1": "Classical/Model-based",
+      "2.2": "Learning-based",
+      "2.3": "Hybrid Approaches"
+    },
+    "percentages": {
+      "2.1": "52.9%",
+      "2.2": "23.6%",
+      "2.3": "23.4%"
+    }
+  },
+  "axis3_challenges": {
+    "counts": {
+      "3.1": 507,
+      "3.4": 220,
+      "3.2": 305,
+      "3.3": 41
+    },
+    "labels": {
+      "3.1": "Terrain Uncertainty & Risk",
+      "3.2": "Vehicle-Terrain Dynamics",
+      "3.3": "Multi-Agent Coordination",
+      "3.4": "Adaptation & Generalization"
+    },
+    "note": "Papers may address multiple challenges"
+  },
+  "axis4_evaluation": {
+    "counts": {
+      "4.1": 406,
+      "4.2": 170,
+      "4.3": 4
+    },
+    "labels": {
+      "4.1": "Simulation Benchmarks",
+      "4.2": "Real Datasets",
+      "4.3": "Competitions"
+    },
+    "percentages": {
+      "4.1": "70.0%",
+      "4.2": "29.3%",
+      "4.3": "0.7%"
+    }
+  },
+  "original_levels": {
+    "Level 1": 250,
+    "Level 2": 171,
+    "Level 0": 73,
+    "Level 3": 63,
+    "Level 4": 14,
+    "Unknown": 9
+  },
+  "main_categories": {
+    "Local/Trajectory Refinement": 126,
+    "Global Path Planning": 108,
+    "Terrain and Dynamics Learning": 106,
+    "Policy Learning": 61,
+    "Terrain Modeling and Traversability Assessment": 39,
+    "Uncertainty and Risk Handling": 34,
+    "Multi-Agent Coordination": 28,
+    "Online Perception": 27,
+    "Replanning & Recovery": 16,
+    "Evaluation and Benchmarking": 14,
+    "Unknown": 9,
+    "Physics-Constrained Learning": 4,
+    "Online Perception: Sensor Fusion (LiDAR, Camera, IMU) for Unknown Terrain": 3,
+    "Online Perception: Sensor Fusion": 3,
+    "Behavioral Adaptation": 1
+  },
+  "evaluation_metrics": {
+    "Path/trajectory quality": 517,
+    "Efficiency & resources": 389,
+    "Task success & feasibility": 253,
+    "Safety": 129,
+    "Robustness & generalization": 90,
+    "Perception/traversability quality (if included)": 68,
+    "Uncertainty & risk modeling": 44,
+    "Multi-agent coordination (if included)": 17
+  },
+  "task_types": {
+    "Point-to-point navigation": 474,
+    "Coverage": 42,
+    "Exploration / IPP": 22,
+    "Multi-agent coordination": 14,
+    "Exploration / IPP; Multi-agent coordination": 7,
+    "Exploration / IPP; Point-to-point navigation": 2,
+    "Multi-agent coordination; Point-to-point navigation": 2,
+    "Coverage; Multi-agent coordination": 2,
+    "Point-to-point navigation; Exploration / IPP": 2,
+    "Exploration / IPP; Coverage": 1
+  }
+}

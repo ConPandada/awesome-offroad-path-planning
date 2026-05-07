@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "Awesome Off-Road Path Planning"
+message: "If you use this repository, please cite the original papers and datasets listed in the reference index. Companion survey citation metadata will be updated after publication."
+type: dataset
+repository-code: "https://github.com/ConPandada/awesome-offroad-path-planning"
+abstract: "Curated companion resources for off-road autonomous navigation and path planning, including a 580-paper corpus, four-axis taxonomy, datasets, references, and benchmark rankings for 165 algorithms."
+keywords:
+  - off-road navigation
+  - path planning
+  - autonomous navigation
+  - terrain traversability
+  - robotics
+  - survey
+license: CC-BY-4.0
+date-released: "2026-05-07"
